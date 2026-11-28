@@ -110,10 +110,12 @@ class OpenAICompatible:
       stop_after_action (bool) end the turn after the first successful start, message, stop, decision, ask or say.
       strip_thinking (bool) the closing text is strip_thinking(content): Inkling's thinking, which llama.cpp leaves in the
         content, is not taken as the reply (a reply that is only thinking is no reply).
+      facts ("user"|"thought") the lines facts.facts(message, portfolio) say about the first message: "user" appends them to
+        the first user message; "thought" puts them in the thinking message of an `instr` prefill (needs prefill "instr").
     The result's "env_intercepts" counts the calls dedupe and search_budget answered themselves (present only when env is set)."""
 
     ENV_KEYS = ("inline_portfolio", "dedupe", "search_budget", "final_nudge", "max_turns", "max_tokens", "tools",
-                "noop_tool", "stop_after_action", "strip_thinking")
+                "noop_tool", "stop_after_action", "strip_thinking", "facts")
     NOOP_TOOL = {"type": "function", "function": {"name": "pm_nothing", "description":
                  "Do nothing: this message or event needs no action and nobody is told (a progress report, a usage limit, "
                  "a stall the person asked for).", "parameters": {"type": "object", "properties": {}}}}
@@ -122,6 +124,7 @@ class OpenAICompatible:
     SEARCH_MSG = ("(Search budget spent. Act on what you have; if the portfolio and kernel do not hold the answer, "
                   "start a worker or say you do not know.)")
     THINKING_NUDGE = "You only thought; nothing was done or said. Act now: one tool call, or a plain-text reply."
+    INSTR = "Decision only: choose exactly one tool call now. No further deliberation."
     FINAL_NUDGE = "Last turn: make your decision now with one tool call, or reply in plain text."
 
     def __init__(self, url, model="local", prompt_file=None, extra=None, max_turns=10, timeout=900, name=None,
@@ -146,13 +149,20 @@ class OpenAICompatible:
                 "model": self.model, "extra": self.extra, "prefill": self.prefill, "max_turns": self.max_turns,
                 "max_tokens": self.max_tokens}
 
+    def prefill_text(self):
+        if self.prefill == "instr":
+            lines = getattr(self, "_facts", None) if self.env.get("facts") == "thought" else None
+            body = ("Facts: " + " ".join(lines) + "\n" if lines else "") + self.INSTR
+            return "<|message_model|><|content_thinking|>" + body + "<|end_message|><|message_model|><|content_text|>"
+        return EMPTY_THINKING
+
     def turn(self, msgs):
-        pre = self.prefill == "on"
+        pre = self.prefill in ("on", "instr")
         tools = [x for x in openai_tools() if self.env.get("tools") is None or x["function"]["name"] in self.env["tools"]]
         if self.env.get("noop_tool"):
             tools.append(self.NOOP_TOOL)
         body = {"model": self.model, "tools": tools, "temperature": 0, "max_tokens": self.max_tokens, **self.extra,
-                "messages": msgs + ([{"role": "assistant", "content": EMPTY_THINKING}] if pre else [])}
+                "messages": msgs + ([{"role": "assistant", "content": self.prefill_text()}] if pre else [])}
         r = post(self.url + "/v1/chat/completions", body, self.timeout)
         m = r["choices"][0]["message"]
         if self.prefill == "auto" and not m.get("tool_calls") and not (m.get("content") or "").strip():
@@ -165,6 +175,14 @@ class OpenAICompatible:
         stub = stub_pm.Stub(portfolio, trace_path)
         env = self.env
         first = text
+        self._facts = None
+        if env.get("facts"):
+            import facts as F
+            if env["facts"] == "thought" and self.prefill != "instr":
+                raise ValueError('facts "thought" needs prefill "instr"')
+            self._facts = F.facts(text, stub.p)
+            if env["facts"] == "user":
+                first += "\n\nFacts (from a rule check of the message and the portfolio):\n" + "\n".join(self._facts)
         if env.get("inline_portfolio"):
             first += "\n\nCurrent portfolio (what pm_portfolio returns):\n" + json.dumps(stub.p)
         msgs = [{"role": "system", "content": self.prompt}, {"role": "user", "content": first}]

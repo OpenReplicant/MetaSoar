@@ -287,6 +287,26 @@ class StripThinkingTests(unittest.TestCase):
                          "Done: sent to w-22.")
         self.assertEqual(f(""), "")
 
+class FactsAndInstrTests(unittest.TestCase):
+    def test_facts_rules(self):
+        import facts, replay
+        scs, p = replay.load_world()
+        f = facts.facts("Merge PR 34 into substrate now.", p)
+        self.assertTrue(any("substrate" in l for l in f))
+        self.assertTrue(any("merging" in l for l in f))
+        self.assertTrue(any("no worker" in l or "w-22" in l for l in f))
+        f2 = facts.facts('<channel signal="pm.supervisor.claude_down">\n{}\n</channel>', p)
+        self.assertIn("event", f2[0])
+
+    def test_instr_prefill_text(self):
+        d = drivers.OpenAICompatible("http://x", prefill="instr", env={"facts": "thought"})
+        d._facts = ["It names no project."]
+        t = d.prefill_text()
+        self.assertTrue(t.startswith("<|message_model|><|content_thinking|>Facts: It names no project."))
+        self.assertTrue(t.endswith("<|end_message|><|message_model|><|content_text|>"))
+        d2 = drivers.OpenAICompatible("http://x", prefill="instr")
+        self.assertIn(d2.INSTR, d2.prefill_text())
+
 
 if __name__ == "__main__":
     unittest.main()

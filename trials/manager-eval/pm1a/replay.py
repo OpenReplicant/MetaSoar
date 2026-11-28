@@ -229,7 +229,7 @@ def main():
     r.add_argument("--effort", default="low")
     r.add_argument("--url")
     r.add_argument("--extra", help="JSON merged into each chat request (openai-compatible)")
-    r.add_argument("--prefill", choices=["off", "on", "auto"], default="off", help="close Inkling's thinking by prefill (openai-compatible)")
+    r.add_argument("--prefill", choices=["off", "on", "auto", "instr"], default="off", help="close Inkling's thinking by prefill (openai-compatible)")
     r.add_argument("--env", help="JSON of environment options (openai-compatible): inline_portfolio, dedupe, search_budget, "
                                  "final_nudge, max_turns, max_tokens")
     r.add_argument("--prompt")
