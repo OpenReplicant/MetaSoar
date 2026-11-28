@@ -56,7 +56,7 @@ def compact(arr, message, limit=420):
     return {"message": (message or "")[:limit], "calls": calls, "closing_text": (arr.get("final_text") or "")[:200]}
 
 
-def ask(url, model, system, user, max_tokens=6000, extra=None):
+def ask(url, model, system, user, max_tokens=4000, extra=None):
     body = {"model": model, "temperature": 0, "max_tokens": max_tokens, **(extra or {}),
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     r = drivers.post(url.rstrip("/") + "/v1/chat/completions", body, 1800)
@@ -129,6 +129,7 @@ def main(argv=None):
     ap.add_argument("--days-dir")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--no-notes", action="store_true")
+    ap.add_argument("--resume-from", help="a dual.days.json of an earlier, interrupted run: its days are kept, its last notes carry on")
     a = ap.parse_args(argv)
     if not a.no_notes and not a.slow_url:
         ap.error("--slow-url is required unless --no-notes")
@@ -147,15 +148,27 @@ def main(argv=None):
 
     RD.play_turn = play
     notes, days = [], []
+    if a.resume_from:
+        prev = json.load(open(a.resume_from))
+        days = [d for d in prev["days"] if "notes_next" in d]
+        notes = list(days[-1]["notes_next"]) if days else []
+    done = {d["id"] for d in days}
     for day_id in a.days.split(","):
+        if day_id in done:
+            continue
         driver.prompt = with_notes(base_prompt, notes)
         seen.clear()
         d = RD.run_day(env, driver, day_id, ser, "fast", a.id, lambda s: print(s, flush=True))
         d["notes_used"] = list(notes)
         if not a.no_notes:
             cases = [compact(arr, m) for arr, m in zip(d["arrivals"], seen)]
-            d["review"] = review_day(a.slow_url, a.slow_model, base_prompt, cases)
-            notes, raw = write_notes(a.slow_url, a.slow_model, base_prompt, cases, d["review"]["verdicts"], notes)
+            try:  # a failed review keeps the notes as they were; the error is recorded and the days go on
+                d["review"] = review_day(a.slow_url, a.slow_model, base_prompt, cases)
+                notes, raw = write_notes(a.slow_url, a.slow_model, base_prompt, cases, d["review"]["verdicts"], notes)
+            except Exception as e:
+                d["review"], raw = {"raw": "", "verdicts": []}, ""
+                d["review_error"] = f"{type(e).__name__}: {e}"[:300]
+                print(f"== {day_id}: review failed, notes unchanged: {d['review_error']}", flush=True)
             d["notes_next"], d["notes_raw"] = list(notes), raw
             print(f"== {day_id}: notes for the next day: {json.dumps(notes)}", flush=True)
         days.append(d)
