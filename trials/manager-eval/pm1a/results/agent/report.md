@@ -152,3 +152,17 @@ A first turn per scenario under three prefills; this measures whether a turn end
 | instruction in thinking | 43 | 0 | 0 | tool_calls 43 |
 
 With the instruction line every first turn ended on a tool call; with no prefill 5 of 43 did not. Whether those calls are the right ones is E-22's question (round 6, queued).
+
+## Cross-check of our paired bootstrap against evalci 0.1.0 and evalsig 0.1.2 (2026-11-28, `stats_check.py`)
+
+Per-item routing, paired; B minus A. Ours is `score.boot` (10,000 resamples of scenarios); evalci's methods are permutation, bootstrap and McNemar; evalsig picks McNemar exact on PM-1a and a cluster bootstrap on days (clustered by day).
+
+| A to B | n paired | diff | ours 95% | evalci permutation p | evalsig p |
+| --- | --- | --- | --- | --- | --- |
+| PM-1a Inkling base to p4env | 43 | +0.233 | 0.070 to 0.395 | 0.019 | 0.021 (MDE 0.244) |
+| PM-1a p4env to p4thinkenv | 43 | -0.070 | -0.163 to 0.023 | 0.37 | 0.375 |
+| PM-1a LFM3 base to r1o | 43 | +0.070 | -0.093 to 0.233 | 0.58 | 0.581 |
+| Days Inkling base to p4thinkenv | 132 | +0.114 | 0.015 to 0.212 | 0.042 | 0.0004 (cluster, MDE 0.143) |
+| Days Inkling base to basethink | 134 | -0.127 | -0.201 to -0.060 | 0.0003 | 0.0001 |
+
+The three agree on every verdict. Our interval matches evalci's to the third decimal where it uses the same resampling (evalsig's intervals differ a little, as it uses other methods). Two things the cross-check found: the minimum detectable effect on 43 scenarios is about 0.24 (a gain of 10 cases), which is why differences of 3 are not evidence; and the day files' arrival ids carry a running number that shifts with timing, so pairing on the id left 101 of 120 arrivals unpaired. Pairing on day, tag and the tag's occurrence in the day pairs 132 of 135.
