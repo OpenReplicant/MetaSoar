@@ -137,3 +137,30 @@ slow manager lets arrivals queue. The queue order is FIFO; `owner_first: true` i
 **Data.** Days of 15 to 30 arrivals: 10 train days built from the PM-1a texts, and 10 held-out days whose storyline and
 filler messages are rewritten by an agent that has not seen the prompts or candidates (same structure, new words and
 project details), kept out of every optimisation run.
+
+## Prior art read, 2026-11-28 (what others score that tier 2 does not)
+
+Read: Manager Agent Gym (arXiv 2510.02557; repository `DeepFlow-research/manager_agent_gym`, MIT, Python 3.11+, no
+reset/step API, no documented local endpoint) and π-Bench (arXiv 2605.14678; code at `Simplified-Reasoning/Pi-Bench`,
+licence not read). Parts of both papers reached us as model summaries, not verbatim; formulas for Manager Agent Gym's
+documented rubrics are not given. Neither is a drop-in: their tools and domains differ from the manager's nine tools.
+
+What they measure that we do not:
+
+| Idea | Source | Tier 2 today | Proposed (tier 2 v2) |
+| --- | --- | --- | --- |
+| **Standing preference changes mid-run**, at about one third and two thirds of the run; "lightweight dependencies" such as a naming convention given once and applied later | MA-Gym (preference change-points), π-Bench (cross-session dependencies; removing earlier sessions cut proactivity 9.5 points on average) | `plan_change` changes one plan; no arrival's label depends on an earlier standing instruction | A `standing_order` storyline: "from now on ask before starting Kaggle runs"; a later arrival's label is `ask` instead of `start`. Tests memory across fresh sessions (the notes are the memory). |
+| **Hard constraints end the run** (a failed hard constraint scores 0) | MA-Gym | an owner-only action taken without a decision costs one arrival | A day-level count of owner-only actions taken with no decision (merge, permission, spend over quota, client send), reported apart; E-20's "no missed escalation" rule, applied to days. |
+| **Hidden intent, with credit by how it was resolved**: completed unprompted, inferred by one focused question, or the person had to provide it | π-Bench (Proactivity = (completed + inferred) / all) | `interruptions` counts only unnecessary asks | Score each ambiguous request by whether one focused ask resolved it; separate "asked what the portfolio already answers" from "asked the one thing only the owner knows". |
+| **Stakeholder management** (0 with no manager-to-stakeholder communication) | MA-Gym | owner wait, for owner messages only | A finished worker's owner is told: count finished workers whose result the owner never heard. |
+| **Time to completion** | MA-Gym (simulated hours) | none | Seconds from a worker's `finished` to its judge starting, and to the owner being told. |
+
+Also seen: MA-Gym's "assign everything" baseline beat chain-of-thought on goal completion in action-heavy workflows
+(0.50 against 0.31) while chain-of-thought led on constraint adherence in documentation-heavy ones; the same trade
+(acting against asking) is what Inkling's PM-1a misses show. π-Bench's simulated user is an LLM (GPT-5.4); ours is
+scripted. Both report 3 to 5 runs per model; ours report one.
+
+Not run: porting either benchmark. It is a different tool surface and domain, and Manager Agent Gym has no documented way
+to point at a local model, so it would not run our Kaggle models without work. They stay as sources of metrics.
+
+Tier 2 v2 would change the days, so it is registered in `docs/experiments.md` before any held-out day is judged.
