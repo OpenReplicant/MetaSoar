@@ -127,3 +127,16 @@ What decides a run is whether the driver's `prefill: auto` switches on (after on
 run): once it is on, Inkling reopens its thinking and ends turns without acting. p4 switched in round 3 and not in round
 4; m1 the reverse. So rounds 3 and 4 do not separate the prompts or the search options cleanly; they separate runs where
 the switch fired from runs where it did not. Round 5 (`strip_thinking`) tests the fix for the switched state.
+
+## Kaggle round 5 (pm1a-gepa-r5, commit 36aebe7: strip_thinking; in-sample)
+
+| Candidate | Routing | Same prompt without strip_thinking | Thinking-only nudges |
+| --- | --- | --- | --- |
+| inkling-p1think | 33/43 | 33 (r3) | 132 |
+| inkling-p4think | 35/43 | 35 (r3) | 134 |
+| inkling-p4thinkenv | 37/43 | 40 (r4, prefill never switched) | 144 |
+
+strip_thinking removed the leaked template text (0 of 43 closing texts) but changed no score: the misses are the same
+cases as in round 3. The round-3 reading, that thinking-only endings caused 6 to 7 misses per prompt, was wrong; those
+runs were wrong for other reasons (they also ran out of turns, or asked instead of acting). The p4 + search_budget 2 +
+final_nudge rows read 40 (r4) and 37 (r5): the spread between two runs of nearly the same candidate is 3 cases.
