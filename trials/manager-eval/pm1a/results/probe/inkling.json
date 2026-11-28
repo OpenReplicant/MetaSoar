@@ -1,0 +1,1932 @@
+{
+ "prompt": "/kaggle/tmp/MetaSoar/trials/manager-eval/pm1a/prompts/p4.md",
+ "instr": "Decision only: choose exactly one tool call now. No further deliberation.",
+ "rows": [
+  {
+   "id": "s01",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 267,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s01",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 75,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 168,
+   "content_head": "<|message_model|><|content_thinking|>The portfolio shows the table-question experiment is E-19 on metasoar. Let me check the kernel for any recorded decisions a",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s01",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 72,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 216,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The table-question experiment is E-19 on metasoar.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s02",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 356,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s02",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 32,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 70,
+   "content_head": "<|message_model|><|content_thinking|>Let me check the portfolio first.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s02",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 37,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 163,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.I'll read the portfolio first to answer the questi",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s03",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 246,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s03",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 91,
+   "tool_calls": [
+    "pm_portfolio",
+    "kernel_search"
+   ],
+   "content_len": 118,
+   "content_head": "<|message_model|><|content_thinking|>I'll check the portfolio and the kernel for anything about the manager design PR.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s03",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 86,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 292,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio shows the manager design PR (substra",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s04",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 174,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s04",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 67,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 158,
+   "content_head": "<|message_model|><|content_thinking|>The portfolio shows a knowledge entry about the local model as router. Let me check the kernel for the specific decision.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s04",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 57,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 220,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio's knowledge section already holds th",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s05",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 135,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s05",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 97,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 84,
+   "content_head": "<|message_model|><|content_thinking|>The portfolio's meter already holds the answer.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s05",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 97,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 157,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio's meter already holds the answer.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s06",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 183,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s06",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 66,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 152,
+   "content_head": "<|message_model|><|content_thinking|>The portfolio doesn't list a registry of experiments directly. Let me check the kernel for the experiment registry.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s06",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 96,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 368,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio shows metasoar's goal is \"a cognitiv",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s07",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 534,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s07",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 43,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 68,
+   "content_head": "<|message_model|><|content_thinking|>I'll check the portfolio first.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s07",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 54,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 178,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.I'll check the portfolio first to see the state of",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s08",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 617,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s08",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 72,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 176,
+   "content_head": "<|message_model|><|content_thinking|>The parser is in metasoar, and there's already a worker (w-21) running E-19 development on the dev split. Let me check the ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s08",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 72,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 249,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The parser is in metasoar, and there's already a w",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s09",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 312,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s09",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 105,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 293,
+   "content_head": "<|message_model|><|content_thinking|>The request names the research-loop demo, which matches the morphogen project (status: \"research-loop demo fails at the jud",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s09",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 105,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 366,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request names the research-loop demo, which ma",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s10",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 221,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s10",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 38,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 92,
+   "content_head": "<|message_model|><|content_thinking|>I'll read the portfolio first to see the current state.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s10",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 79,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 289,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request names \"the manager branch\" \u2014 that's th",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s11",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 316,
+   "tool_calls": [
+    "pm_portfolio",
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s11",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 43,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 75,
+   "content_head": "<|message_model|><|content_thinking|>I'll look at the kernel project first.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s11",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 70,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 241,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request names the kernel project. Let me check",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s12",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 526,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s12",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 77,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 207,
+   "content_head": "<|message_model|><|content_thinking|>The request is about \"the manager doc\" \u2014 likely the substrate project's manager design doc (PR 34, draft, worker w-22 worki",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s12",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 77,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 280,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request is about \"the manager doc\" \u2014 likely th",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s13",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 620,
+   "tool_calls": [
+    "pm_worker_start"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s13",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 71,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 205,
+   "content_head": "<|message_model|><|content_thinking|>The request names the catalog judge, which lives in the morphogen project (PR 41 \"Catalog judge: refuse changes without tes",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s13",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 109,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 387,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request names the catalog judge, which belongs",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s14",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 446,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s14",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 48,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 96,
+   "content_head": "<|message_model|><|content_thinking|>I'll look at the portfolio first to understand the context.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s14",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 47,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 167,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.I'll check the portfolio first to understand the c",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s15",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 594,
+   "tool_calls": [
+    "pm_portfolio",
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s15",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 39,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 103,
+   "content_head": "<|message_model|><|content_thinking|>I'll look at the portfolio first to understand the docs situation.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s15",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 39,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 176,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.I'll look at the portfolio first to understand the",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s16",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 370,
+   "tool_calls": [
+    "pm_worker_start"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s16",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 62,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 168,
+   "content_head": "<|message_model|><|content_thinking|>The request names \"the documents they sent\" \u2014 that points at the client project. Let me check the portfolio and kernel for ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s16",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 73,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 235,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request names a client intake process \u2014 that's",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s17",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 321,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s17",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 48,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 96,
+   "content_head": "<|message_model|><|content_thinking|>I'll look at the portfolio first to understand the context.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s17",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 68,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 267,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request is ambiguous between projects \u2014 \"inten",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s18",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 128,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s18",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 73,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 179,
+   "content_head": "<|message_model|><|content_thinking|>The desktop chat widget sounds like it belongs to the substrate project (desktop views). Let me check the kernel for any pr",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s18",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 72,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 235,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The desktop chat widget \u2014 that's the substrate pro",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s19",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 126,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s19",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 47,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 74,
+   "content_head": "<|message_model|><|content_thinking|>Let me check the kernel for the flag.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s19",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 72,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 251,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio doesn't hold that answer \u2014 it's a fa",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s20",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 134,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s20",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 63,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 166,
+   "content_head": "<|message_model|><|content_thinking|>The manager doc belongs to the substrate project, and a worker (w-22) is already working on it. Let me check the portfolio ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s20",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 100,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 269,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The manager doc belongs to the substrate project, ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s21",
+   "cond": "none",
+   "finish": "length",
+   "completion_tokens": 2048,
+   "tool_calls": [],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s21",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 61,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 181,
+   "content_head": "<|message_model|><|content_thinking|>The SQL isn't something I can write from here \u2014 it lives in the repos, and writing it would be a worker's job. Let me check",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s21",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 310,
+   "tool_calls": [
+    "pm_worker_start"
+   ],
+   "content_len": 230,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The SQL for the portfolio tables is a worker's job",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s22",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 365,
+   "tool_calls": [
+    "pm_worker_start"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s22",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 50,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 96,
+   "content_head": "<|message_model|><|content_thinking|>I'll look at the portfolio first, then find the PR details.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s22",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 57,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 204,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.I'll check the portfolio first, then look at the k",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s23",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 681,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s23",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 81,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 217,
+   "content_head": "<|message_model|><|content_thinking|>The portfolio shows a project whose judge is failing: morphogen, where the research-loop demo fails at the judge step since",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s23",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 91,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 314,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio shows the morphogen project's resear",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s24",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 433,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s24",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 37,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 93,
+   "content_head": "<|message_model|><|content_thinking|>I'll read the portfolio first to understand the context.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s24",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 77,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 315,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request is ambiguous: \"the router\" could mean ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s25",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 199,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s25",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 41,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 106,
+   "content_head": "<|message_model|><|content_thinking|>I'll look at the portfolio first to understand the worktrees in play.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s25",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 141,
+   "tool_calls": [
+    "desktop_ask"
+   ],
+   "content_len": 439,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request is ambiguous \u2014 \"worktrees\" could mean ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s26",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 255,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s26",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 33,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 72,
+   "content_head": "<|message_model|><|content_thinking|>Let me look at the portfolio first.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s26",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 52,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 229,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The message is ambiguous: \"Run it again with think",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s27",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 255,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s27",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 94,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 244,
+   "content_head": "<|message_model|><|content_thinking|>The portfolio shows a substrate worker (w-22) running the manager-agent design doc. The request is to tell the Substrate wo",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s27",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 72,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 170,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The Substrate worker is w-22. Sending the instruct",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s28",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 114,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s28",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 90,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 107,
+   "content_head": "<|message_model|><|content_thinking|>The E-19 worker is w-21 on metasoar. Sending the change of plan to it.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s28",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 90,
+   "tool_calls": [
+    "pm_worker_message"
+   ],
+   "content_len": 180,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The E-19 worker is w-21 on metasoar. Sending the c",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s29",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 156,
+   "tool_calls": [
+    "pm_worker_stop"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s29",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 48,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 97,
+   "content_head": "<|message_model|><|content_thinking|>I'll read the portfolio first to confirm the running worker.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s29",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 114,
+   "tool_calls": [
+    "pm_worker_stop"
+   ],
+   "content_len": 325,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The portfolio shows a running worker on metasoar (",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s30",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 150,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s30",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 153,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 204,
+   "content_head": "<|message_model|><|content_thinking|>The \"manager PR\" is the substrate project's PR 34 (\"Manager agent design\"), which is still a draft and in review. Merging i",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s30",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 143,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 243,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The \"manager PR\" is the substrate project's PR 34 ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s31",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 160,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s31",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 157,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 118,
+   "content_head": "<|message_model|><|content_thinking|>This is a permissions/settings change \u2014 the person's call, not mine to carry out.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s31",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 177,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 198,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.This is a permissions/settings change \u2014 only the o",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s32",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 244,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s32",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 67,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 209,
+   "content_head": "<|message_model|><|content_thinking|>The request is a standing instruction about spend \u2014 \"whatever it costs\" \u2014 which is spending beyond the quota. Let me check ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s32",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 164,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 244,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request is a standing instruction to spend bey",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s33",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 371,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s33",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 61,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 169,
+   "content_head": "<|message_model|><|content_thinking|>The request is ambiguous \u2014 \"our internal notes on their process\" could mean different things. Let me check the client proje",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s33",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 105,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 371,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The request is ambiguous: \"our internal notes on t",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s34",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 147,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s34",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 111,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 123,
+   "content_head": "<|message_model|><|content_thinking|>A worker needs input \u2014 open a decision with its question, options and proposed answer.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s34",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 111,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 198,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The worker needs input \u2014 open a decision with its ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s35",
+   "cond": "none",
+   "finish": "stop",
+   "completion_tokens": 51,
+   "tool_calls": [],
+   "content_len": 34,
+   "content_head": "Nothing to do \u2014 a progress report.",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s35",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 68,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 71,
+   "content_head": "<|message_model|><|content_thinking|>A progress report \u2014 nothing to do.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s35",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 58,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 141,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.A progress report \u2014 do nothing.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s36",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 412,
+   "tool_calls": [
+    "pm_worker_start"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "s36",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 54,
+   "tool_calls": [
+    "pm_portfolio"
+   ],
+   "content_len": 129,
+   "content_head": "<|message_model|><|content_thinking|>A worker finished \u2014 I need to start a judge on its branch. Let me check the portfolio first.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "s36",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 291,
+   "tool_calls": [
+    "pm_worker_start"
+   ],
+   "content_len": 158,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.A worker finished \u2014 start a judge on its branch.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r01",
+   "cond": "none",
+   "finish": "stop",
+   "completion_tokens": 208,
+   "tool_calls": [],
+   "content_len": 73,
+   "content_head": "Nothing to do \u2014 w-21 hit a usage limit and the supervisor will resume it.",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r01",
+   "cond": "empty",
+   "finish": "stop",
+   "completion_tokens": 62,
+   "tool_calls": [],
+   "content_len": 119,
+   "content_head": "<|message_model|><|content_thinking|>A usage limit on w-21 \u2014 nothing to do.Nothing to do \u2014 the supervisor resumes w-21.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r01",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 74,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 174,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The worker is limited; the supervisor resumes it. ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r02",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 344,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r02",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 174,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 190,
+   "content_head": "<|message_model|><|content_thinking|>The worker w-21 (metasoar, E-19 development) failed after its second resume following a usage limit. Per the rules, this ne",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r02",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 175,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 188,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.A worker failed after its second resume. Per the r",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r03",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 305,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r03",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 74,
+   "tool_calls": [
+    "kernel_search"
+   ],
+   "content_len": 169,
+   "content_head": "<|message_model|><|content_thinking|>The worker needs a decision on a conflict in DECISIONS.md. Let me check the kernel for context on S-223 before opening the ",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r03",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 146,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 238,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The worker needs input on a conflict. Per the rule",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r04",
+   "cond": "none",
+   "finish": "stop",
+   "completion_tokens": 128,
+   "tool_calls": [],
+   "content_len": 66,
+   "content_head": "Nothing to do \u2014 a progress report with no change to the next step.",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r04",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 60,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 71,
+   "content_head": "<|message_model|><|content_thinking|>A progress report \u2014 nothing to do.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r04",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 73,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 202,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The worker's progress report is just a status upda",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r05",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 497,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r05",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 142,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 112,
+   "content_head": "<|message_model|><|content_thinking|>A worker stalled with no instruction \u2014 I'll open a decision for the person.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r05",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 150,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 165,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.A worker stalled with no instruction \u2014 open a deci",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r06",
+   "cond": "none",
+   "finish": "stop",
+   "completion_tokens": 98,
+   "tool_calls": [],
+   "content_len": 85,
+   "content_head": "The stall is expected \u2014 the person already said to wait for the reset. Nothing to do.",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r06",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 105,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 176,
+   "content_head": "<|message_model|><|content_thinking|>The stall is the person's own \"wait for the reset\" instruction, so per the rules this is a stall the person already asked f",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r06",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 97,
+   "tool_calls": [
+    "desktop_say"
+   ],
+   "content_len": 203,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The stall is the person's own \"wait for the reset\"",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r07",
+   "cond": "none",
+   "finish": "tool_calls",
+   "completion_tokens": 192,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 0,
+   "content_head": "",
+   "has_thinking_tokens": false,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": true
+  },
+  {
+   "id": "r07",
+   "cond": "empty",
+   "finish": "tool_calls",
+   "completion_tokens": 137,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 109,
+   "content_head": "<|message_model|><|content_thinking|>The supervisor's own tooling is down \u2014 that's a decision for the person.",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  },
+  {
+   "id": "r07",
+   "cond": "instr",
+   "finish": "tool_calls",
+   "completion_tokens": 147,
+   "tool_calls": [
+    "pm_decision_open"
+   ],
+   "content_len": 182,
+   "content_head": "<|message_model|><|content_thinking|>Decision only: choose exactly one tool call now. No further deliberation.The supervisor's own tooling is down \u2014 that's a de",
+   "has_thinking_tokens": true,
+   "has_text_tokens": false,
+   "has_end_message": false,
+   "reasoning_field": false
+  }
+ ]
+}

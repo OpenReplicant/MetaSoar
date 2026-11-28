@@ -140,3 +140,15 @@ strip_thinking removed the leaked template text (0 of 43 closing texts) but chan
 cases as in round 3. The round-3 reading, that thinking-only endings caused 6 to 7 misses per prompt, was wrong; those
 runs were wrong for other reasons (they also ran out of turns, or asked instead of acting). The p4 + search_budget 2 +
 final_nudge rows read 40 (r4) and 37 (r5): the spread between two runs of nearly the same candidate is 3 cases.
+
+## Stop-behaviour probe (2026-11-28, Kaggle, Inkling, p4, first turn only, 43 scenarios, `results/probe/inkling.json`)
+
+A first turn per scenario under three prefills; this measures whether a turn ends with a tool call, not whether the call is right.
+
+| prefill | tool call | plain reply | no call and no reply | finish reasons |
+| --- | --- | --- | --- | --- |
+| none | 38 | 4 | 1 (ran out of tokens, `length`) | tool_calls 38, stop 4, length 1 |
+| empty thinking | 42 | 0 | 0 (1 thinking-only reply) | tool_calls 42, stop 1 |
+| instruction in thinking | 43 | 0 | 0 | tool_calls 43 |
+
+With the instruction line every first turn ended on a tool call; with no prefill 5 of 43 did not. Whether those calls are the right ones is E-22's question (round 6, queued).
