@@ -8,6 +8,8 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import dual_day
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 import test_run_day as T
 
 
@@ -38,6 +40,14 @@ class Slow(BaseHTTPRequestHandler):
 class DualTests(unittest.TestCase):
     def test_clean_keeps_the_answer(self):
         self.assertEqual(dual_day.clean('<|message_model|><|content_thinking|>[{"n": 1}]'), '[{"n": 1}]')
+
+    def test_parse_objects_lines_and_list(self):
+        raw = open(os.path.join(HERE, "fixtures", "review_lines.txt")).read()   # a real Inkling review reply (smoke run 2)
+        v = dual_day.parse_objects(raw)
+        self.assertGreaterEqual(len(v), 20)
+        self.assertEqual(v[0]["n"], 1)
+        self.assertTrue(any(x.get("ok") is False and x.get("rule") for x in v))
+        self.assertEqual(len(dual_day.parse_objects('[{"n": 1, "ok": true}]')), 1)
 
     def test_helpers(self):
         self.assertEqual(dual_day.parse_list('x [1, "a"] y'), [1, "a"])

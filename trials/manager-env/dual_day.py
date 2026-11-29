@@ -87,6 +87,22 @@ def parse_list(text):
 CHUNK = 25  # cases per review request: a whole day of 96 arrivals went over the server's context in E-23
 
 
+def parse_objects(text):
+    """Verdict objects from a reply that is a JSON list or, as Inkling answers, one JSON object per line."""
+    v = parse_list(text)
+    if v is not None:
+        return [x for x in v if isinstance(x, dict)]
+    out = []
+    for m in re.finditer(r"\{[^{}]*\}", text or ""):
+        try:
+            x = json.loads(m.group(0))
+        except ValueError:
+            continue
+        if isinstance(x, dict):
+            out.append(x)
+    return out
+
+
 def review_day(slow_url, slow_model, policy, cases, extra=None, chunk=CHUNK):
     raws, verdicts = [], []
     for start in range(0, len(cases), chunk):
@@ -94,8 +110,8 @@ def review_day(slow_url, slow_model, policy, cases, extra=None, chunk=CHUNK):
         lines = [f"Case {i}: " + json.dumps(c, separators=(",", ":")) for i, c in enumerate(part, 1)]
         out = ask(slow_url, slow_model, REVIEW_SYSTEM + policy, "\n".join(lines) + "\n\n" + REVIEW_ASK, extra=extra)
         raws.append(out)
-        for x in parse_list(out) or []:
-            if isinstance(x, dict) and isinstance(x.get("n"), int) and 1 <= x["n"] <= len(part):
+        for x in parse_objects(out):
+            if isinstance(x.get("n"), int) and 1 <= x["n"] <= len(part):
                 verdicts.append({**x, "n": x["n"] + start})   # numbered over the whole day
     return {"raw": "\n".join(raws), "verdicts": verdicts}
 
@@ -108,8 +124,9 @@ def write_notes(slow_url, slow_model, policy, cases, verdicts, previous, extra=N
     user = f"Previous notes:\n{prev}\n\nToday's mistakes:\n{shown or '(none)'}\n\n{NOTES_ASK}"
     out = ask(slow_url, slow_model, REVIEW_SYSTEM + policy, user, extra=extra)
     v = parse_list(out)
-    notes = [str(x).strip() for x in (v or []) if str(x).strip()][:MAX_NOTES] if v is not None else list(previous)
-    return notes, out
+    if v is None:
+        raise ValueError("the notes reply is not a JSON list: " + repr(out[:120]))
+    return [str(x).strip() for x in v if str(x).strip()][:MAX_NOTES], out
 
 
 def with_notes(base_prompt, notes):
