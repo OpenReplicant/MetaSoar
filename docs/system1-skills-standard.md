@@ -256,6 +256,8 @@ Nothing here changes the file format: the kernel indexes the files; the files st
 
 ## 11. Prior art this draft draws on
 
+A separate check of whether something like this already exists is `docs/system1-prior-art.md` (2026-11-29): the pieces exist in several places, the combination did not turn up.
+
 Read through the fetch tool on 2026-11-29; the figures are the papers' own, and the SkillPager, SkillReducer and progressive-disclosure ones are from search excerpts and unverified.
 
 | Idea | From |
