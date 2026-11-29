@@ -15,8 +15,13 @@ sys.path.insert(0, HERE)
 import score as S  # noqa: E402
 
 
+DAYS = None  # set by --days=a,b: only these days of a tier 2 file
+
+
 def items(path):
     d = json.load(open(path))
+    if DAYS and "days" in d:
+        d = {**d, "days": [x for x in d["days"] if x["id"] in DAYS]}
     if "runs" in d:
         return {r["id"]: (1.0 if r["score"]["routing_ok"] else 0.0, "pm1a") for r in d["runs"]}
     # the arrival id carries a running number that shifts with timing; pair on day, tag and the tag's occurrence in the day
@@ -61,7 +66,11 @@ def compare(la, pa, lb, pb):
 
 
 def main(argv):
-    args = [x for x in argv if "=" in x]
+    global DAYS
+    for x in argv:
+        if x.startswith("--days="):
+            DAYS = set(x.split("=", 1)[1].split(","))
+    args = [x for x in argv if "=" in x and not x.startswith("--")]
     for (la, pa), (lb, pb) in zip(*[iter(x.split("=", 1) for x in args)] * 2):
         print(json.dumps(compare(la, pa, lb, pb), indent=1, default=str))
 

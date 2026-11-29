@@ -166,3 +166,16 @@ Per-item routing, paired; B minus A. Ours is `score.boot` (10,000 resamples of s
 | Days Inkling base to basethink | 134 | -0.127 | -0.201 to -0.060 | 0.0003 | 0.0001 |
 
 The three agree on every verdict. Our interval equals evalci's on the first pair and is within 0.025 of it on the others (evalsig's differ a little more, as it uses other methods). Two things the cross-check found: the minimum detectable effect on 43 scenarios is about 0.24 (a gain of 10 cases), which is why differences of 3 are not evidence; and the day files' arrival ids carry a running number that shifts with timing, so pairing on the id left 101 of 120 arrivals unpaired. Pairing on day, tag and the tag's occurrence in the day pairs 132 of 135.
+
+## E-22: prefill instruction and facts block, crossed (Kaggle, 2026-11-29, Inkling, p4 + search budget 2 + final nudge, 43 scenarios, one run per cell)
+
+| prefill \ facts | off | in the user message | in the thinking message |
+| --- | --- | --- | --- |
+| none | 35 | 33 | n/a |
+| empty thinking | 37 | 34 | n/a |
+| instruction line | 36 | 31 | 28 |
+
+- **Prefill:** averaged over facts off and on, none 34.0, empty 35.5, instruction 33.5. Differences of 1 to 2 cases are inside the run-to-run noise of 3; the instruction line stopped the empty turns in the probe (43 of 43 first turns ended on a tool call) but did not raise routing.
+- **Facts:** off 36.0 on average, on 32.7. Facts in the user message cost 2, 3 and 5 cases against no facts at each prefill; facts in the thinking message cost 8 against the same instruction prefill without facts. None of these is above noise except possibly the last, but none is a gain.
+- **Verdict on E-22's falsifier:** for neither factor is routing with it on above routing with it off by more than the noise of 3; facts are below. The wrong-facts check is not needed. Facts v1 (word overlap between the message and each project's text; the policy-reserved matters) is frozen as written and did not help.
+- Baseline for comparison: p4env with the sticky `auto` prefill scored 40 and 37 on earlier Kaggle runs; the `none-nf` cell here (35) is the same setup with the prefill off.
