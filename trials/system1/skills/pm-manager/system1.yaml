@@ -11,6 +11,11 @@ policies:
     do: scripts/judge_finished.py
     cases: cases/judge-finished-worker/
     status: proposed
+  tell-judge-verdict:
+    when: {observer: event-signal, match: judge_finished, min_confidence: 0.9}
+    do: scripts/tell_verdict.py
+    cases: cases/tell-judge-verdict/
+    status: proposed
   decide-needs-input:
     when: {observer: event-signal, match: needs_input, min_confidence: 0.9}
     do: scripts/decide_input.py

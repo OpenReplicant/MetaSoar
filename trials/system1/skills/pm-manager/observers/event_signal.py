@@ -23,7 +23,7 @@ if m:
     def add(label, conf=1.0):
         out["matches"].append({"match": label, "confidence": conf})
     if signal == "pm.worker.finished":
-        add("worker_finished")
+        add("judge_finished" if body.get("kind") == "judge" else "worker_finished")
     elif signal == "pm.worker.needs_input" or (signal == "pm.worker.report" and body.get("kind") == "needs_input"):
         add("needs_input")
     elif signal == "pm.worker.report" and body.get("kind") == "progress":

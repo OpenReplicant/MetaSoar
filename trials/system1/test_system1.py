@@ -50,6 +50,12 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual((d.calls[0]["tool"], a["kind"], a["project"]), ("pm_worker_start", "judge", "substrate"))
         self.assertIn("34", a["output"])
 
+    def test_a_finished_judge_is_told_to_the_person_not_judged_again(self):
+        d = self.decide(ev("pm.worker.finished", worker="w-31", kind="judge", verdict="fail", summary="reviewed"))
+        self.assertEqual(d.policy, "tell-judge-verdict")
+        self.assertEqual(d.calls[0]["tool"], "desktop_say")
+        self.assertIn("fail", d.calls[0]["arguments"]["text"])
+
     def test_needs_input_opens_a_decision_with_options_and_proposed(self):
         d = self.decide(ev("pm.worker.needs_input", worker="w-21", question="now or wait?", options=["now", "wait"], proposed="wait"))
         a = d.calls[0]["arguments"]
