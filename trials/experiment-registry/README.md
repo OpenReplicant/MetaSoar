@@ -36,3 +36,28 @@ subset lacks it), so the status moved to `dcterms:type "status: ..."`, as `encod
   `docker pull ...:0.1.0` fails with "not found".
 - `kk up` builds its image without the host's proxy, so it fails behind one (pip finds no packages); `KK_BUILD_CA` covers the CA,
   not the network. The compose file builds the Postgres image from source (apt, git clones), which also fails behind a proxy.
+
+## The order checks as a kernel verifier (2026-11-29)
+
+The kernel has one `shape-validator` slot (SHACL, cardinality one), which cannot compare claims across change sets, so the order checks are a
+`verifier` module (slot contract: claim to supported, refuted or inconclusive, never by the claim's own producer; the kernel refuses a
+verification by the producer's own module). A trial can therefore be recorded at any time; whether it counts is a verification.
+
+- `registry/register.py`: commit, item set and rule on the experiment, submitted in the **review lane**: it stays `awaiting_review` until a person approves it (`kk review approve ID`).
+- `registry/trial.py`: a trial's commit, item set, rule, per-item results (an artifact) and its claimed outcome, by a separate agent.
+- `registry/verify.py` + `migration.sql`: the verifier, with its own login. It recomputes the outcome from the stored results and checks the registration.
+  `migration.sql` adds `api.change_set_decisions` (lane, whether a person decided, when applied), because a plain agent sees only its own change sets.
+
+Run on the local kernel with the register loaded (E-21 to E-23 among 30 experiments), 43 made-up paired items:
+
+| Trial | What happened | Verifier said |
+| --- | --- | --- |
+| E-22 #1, #2 | run before the registration was approved | inconclusive while the registration waited; refuted once approved (registered after the trial; #2 also a different commit) |
+| E-21 #1 | no registration at all | inconclusive: no registered commit, item set and rule |
+| E-22 #5 | after approval, same commit, items and rule | **supported**, difference +0.186, interval 0.070 to 0.302 |
+| E-22 #3, #4 | after approval | refuted, but for "not approved": that was a defect of mine (the verifier could not see the approval; fixed by the view). #3 should have been supported, #4 refuted for its commit. The verifications are append-only, so the record keeps the wrong ones |
+
+Known gaps: an unregistered trial is re-verified (inconclusive) on every pass; the verifier is run by hand, not woken by `NOTIFY`; the
+only decision rule is the paired bootstrap, and the registered rule's name is checked, not its code; the claim's belief stays 0.5 because
+`belief-corroboration` has no `cito:supports` link from the verification yet; the approval is a person's decision, not a check that the
+approver read the falsifier.
