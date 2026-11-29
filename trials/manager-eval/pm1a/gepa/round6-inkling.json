@@ -1,0 +1,72 @@
+{
+ "about": "Round 6, crossed: prefill {none, empty, instr} x facts {off, user message} plus instr with facts in the thinking message. Base p4 + search_budget 2 + final_nudge; prefill fixed per cell (no auto switch). facts.py v1 frozen before any result.",
+ "candidates": [
+  {
+   "id": "none-nf",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true
+   },
+   "prefill": "off"
+  },
+  {
+   "id": "empty-nf",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true
+   },
+   "prefill": "on"
+  },
+  {
+   "id": "instr-nf",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true
+   },
+   "prefill": "instr"
+  },
+  {
+   "id": "none-fu",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true,
+    "facts": "user"
+   },
+   "prefill": "off"
+  },
+  {
+   "id": "empty-fu",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true,
+    "facts": "user"
+   },
+   "prefill": "on"
+  },
+  {
+   "id": "instr-fu",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true,
+    "facts": "user"
+   },
+   "prefill": "instr"
+  },
+  {
+   "id": "instr-ft",
+   "prompt": "prompts/p4.md",
+   "env": {
+    "search_budget": 2,
+    "final_nudge": true,
+    "facts": "thought"
+   },
+   "prefill": "instr"
+  }
+ ]
+}

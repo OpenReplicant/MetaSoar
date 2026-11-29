@@ -1,0 +1,513 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenReplicant/MetaSoar/docs/system1/system1.schema.json",
+  "title": "System 1 skill manifest (draft v0)",
+  "description": "system1.yaml of a System 1 skill. Required core: system1, name, version, observers, policies, fallback. Everything else is optional and unknown fields are allowed (a backend declares which it reads).",
+  "type": "object",
+  "required": [
+    "system1",
+    "name",
+    "version",
+    "observers",
+    "policies",
+    "fallback"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "system1": {
+      "const": "v0"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "fallback": {
+      "enum": [
+        "model",
+        "none"
+      ]
+    },
+    "map": {
+      "type": "object",
+      "properties": {
+        "in": {
+          "type": "object"
+        },
+        "out": {
+          "type": "object"
+        }
+      }
+    },
+    "observers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": [
+              "run"
+            ]
+          },
+          {
+            "required": [
+              "question"
+            ]
+          }
+        ],
+        "properties": {
+          "run": {
+            "type": "string"
+          },
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "settings": {
+            "type": "object"
+          },
+          "question": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "choice",
+                  "yesno",
+                  "score"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "options": {
+                "type": "object"
+              },
+              "instructions": {
+                "type": "string"
+              },
+              "examples": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "select": {
+                    "enum": [
+                      "nearest",
+                      "recent",
+                      "random",
+                      "all"
+                    ]
+                  },
+                  "k": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "adapters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "uses": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "when",
+          "do",
+          "status"
+        ],
+        "properties": {
+          "when": {
+            "type": "object",
+            "required": [
+              "observer",
+              "match"
+            ],
+            "properties": {
+              "observer": {
+                "type": "string"
+              },
+              "match": {
+                "type": "string"
+              },
+              "min_confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "do": {
+            "type": "string"
+          },
+          "cases": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "active",
+              "retired"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "parsed",
+              "tested",
+              "verified",
+              "regression"
+            ]
+          },
+          "contract": {
+            "type": "object",
+            "properties": {
+              "trigger": {
+                "type": "string"
+              },
+              "input_schema": {
+                "type": "object"
+              },
+              "output_schema": {
+                "type": "object"
+              },
+              "preconditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "postconditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "tool"
+                  ],
+                  "properties": {
+                    "tool": {
+                      "type": "string"
+                    },
+                    "risk": {
+                      "enum": [
+                        "read",
+                        "write",
+                        "external",
+                        "irreversible"
+                      ]
+                    }
+                  }
+                }
+              },
+              "check": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "procedure",
+              "policy",
+              "example",
+              "background",
+              "reference"
+            ]
+          },
+          "load": {
+            "enum": [
+              "always",
+              "on_request"
+            ]
+          },
+          "load_when": {
+            "type": "object"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "budget_tokens": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "type"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "depends_on",
+              "specializes",
+              "composes_with",
+              "similar_to",
+              "conflicts_with"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "kpis": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "metric"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "where": {
+            "type": "string"
+          },
+          "gate": {
+            "type": "object",
+            "properties": {
+              "promote": {
+                "type": "string"
+              },
+              "demote": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "properties": {
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kpi",
+              "weight"
+            ],
+            "properties": {
+              "kpi": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "scale": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "optimize": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "guards": {
+      "type": "object",
+      "properties": {
+        "repetition": {
+          "type": "object",
+          "properties": {
+            "max_identical": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "then": {
+              "enum": [
+                "shadow",
+                "retire"
+              ]
+            }
+          }
+        },
+        "effect_allowlist": {
+          "type": "boolean"
+        },
+        "confidence_floor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "calibration": {
+      "type": "object"
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "string"
+        },
+        "change_reason": {
+          "type": "string"
+        },
+        "experiment": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "string"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "private": {
+          "type": "boolean"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "source_terms": {
+          "type": "string"
+        },
+        "retention": {
+          "type": "string"
+        },
+        "split": {
+          "type": "string"
+        }
+      }
+    },
+    "activation": {
+      "type": "object",
+      "properties": {
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "non_triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confusable_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "skill_md_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parts_budget_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

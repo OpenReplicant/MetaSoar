@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// DRAFT replacement for src/pages/product.astro (2026-11-29). The old page described Morphogen as "self-managing AI
+// infrastructure" (MAPE-K, G2/G3), which its own README no longer says. Facts here come from Morphogen's README and the
+// Fernhill demo; the install lines are the README's.
+const repo = 'https://github.com/OpenReplicant/Morphogen';
+const fernhill = 'https://github.com/OpenReplicant/Morphogen/tree/main/demos/fernhill';
+---
+
+<BaseLayout title="Morphogen | Open Replicant">
+  <section class="hero">
+    <div class="hero__content">
+      <span class="badge badge--open-source">Open source · Apache-2.0</span>
+      <h1>Morphogen</h1>
+      <p class="hero__tagline">
+        A judge for changes, and a kit for mapping a system. Point any optimiser
+        or coding agent at a prompt, a setting, a function or a skill, and
+        Morphogen decides whether the change is really better, on cases the
+        optimiser never saw, and keeps a log nobody can quietly edit.
+      </p>
+      <div class="btn-row">
+        <a href={repo} class="btn btn--large">Morphogen on GitHub</a>
+        <a href={fernhill} class="btn btn--outline btn--large">Run the demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Why a judge</h2>
+    <p class="lede">
+      An optimiser is only as honest as its evaluator. Give a strong one a weak
+      evaluator and it finds the gaps faster.
+    </p>
+    <div class="grid">
+      <article class="card">
+        <span class="card__accent" aria-hidden="true"></span>
+        <h3>It edits the test</h3>
+        <p>The score rises and nothing improves. Morphogen takes its rules from the last approved version, and no candidate can touch them.</p>
+      </article>
+      <article class="card">
+        <span class="card__accent" aria-hidden="true"></span>
+        <h3>It reads the answers</h3>
+        <p>Held-out cases kept in the repository are only files. Morphogen's measurements are taken outside the code, on cases the optimiser never saw.</p>
+      </article>
+      <article class="card">
+        <span class="card__accent" aria-hidden="true"></span>
+        <h3>It keeps a lucky run</h3>
+        <p>Noise looks like progress when nobody checks it. Every verdict comes from repeated runs and a statistical test, not one good result.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What is in the kit</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="card__accent" aria-hidden="true"></span>
+        <h3>Map</h3>
+        <p>What a system is made of, the role each part plays and the interfaces that make parts interchangeable, as plain Backstage entity files in your repository. No database and no server.</p>
+      </article>
+      <article class="card">
+        <span class="card__accent" aria-hidden="true"></span>
+        <h3>Research and catalogue</h3>
+        <p>The options for each role, with what their vendors actually say, quoted, and what still needs a trial.</p>
+      </article>
+      <article class="card">
+        <span class="card__accent" aria-hidden="true"></span>
+        <h3>Optimise, behind the judge</h3>
+        <p>Use any optimiser (Optuna and GEPA are supported) or a coding agent. The judge decides, and every verdict goes into an evidence log with a hash chain.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section narrow">
+    <h2>Try it</h2>
+    <p class="lede">It runs on files and on any harness that reads Agent Skills. Claude Code is the first packaging.</p>
+    <pre><code>/plugin marketplace add OpenReplicant/Morphogen
+/plugin install morphogen@morphogen</code></pre>
+    <p>
+      Or from a clone: <code>uv sync</code>, then <code>uv run morphogen status</code>,
+      <code>uv run morphogen judge cell:classify my-branch</code>,
+      <code>uv run morphogen tune cell:classify</code>.
+    </p>
+    <h3>The demo</h3>
+    <p>
+      Fernhill Kitchens is a made-up 11-person firm. Morphogen mapped it from its
+      documents, a job sheet of 121 jobs and an interview, then tuned its quote
+      calculator: the calculator's cost error on jobs it never saw fell from
+      12.4% to 3.4%, judged a pass over 7 runs (sign test p = 0.008) in a Podman
+      sandbox. The scripted run needs Claude Code signed in, Podman and uv.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Where it sits</h2>
+    <p>
+      The <a href="https://github.com/OpenReplicant/kernel">Knowledge Kernel</a>
+      is an optional layer above Morphogen's files, for search, provenance and
+      review. <a href="https://github.com/OpenReplicant/Substrate">Substrate</a> is a
+      configured stack that installs Morphogen's plugin like any user.
+      <a href="https://github.com/OpenReplicant/MetaSoar">MetaSoar</a> is the open research that uses the judge.
+      For businesses, Morphogen is what the <a href="/services/">mapping engagement</a> runs on.
+    </p>
+  </section>
+</BaseLayout>

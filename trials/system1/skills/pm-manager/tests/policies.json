@@ -1,0 +1,149 @@
+[
+ {
+  "name": "finished work starts a judge on the workers project",
+  "state": {
+   "message": "<channel signal=\"pm.worker.finished\">\n{\"worker\": \"w-22\", \"refs\": {\"pr\": 34}}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "judge-finished-worker",
+   "min_confidence": 0.9,
+   "calls": [
+    "pm_worker_start"
+   ],
+   "args": {
+    "pm_worker_start": {
+     "kind": "judge",
+     "project": "substrate"
+    }
+   }
+  }
+ },
+ {
+  "name": "a finished judge is told to the person and not judged again",
+  "state": {
+   "message": "<channel signal=\"pm.worker.finished\">\n{\"worker\": \"w-31\", \"kind\": \"judge\", \"verdict\": \"fail\", \"summary\": \"reviewed\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "tell-judge-verdict",
+   "calls": [
+    "desktop_say"
+   ]
+  }
+ },
+ {
+  "name": "worker needs input opens a decision with its proposal",
+  "state": {
+   "message": "<channel signal=\"pm.worker.needs_input\">\n{\"worker\": \"w-21\", \"question\": \"now or wait?\", \"options\": [\"now\", \"wait\"], \"proposed\": \"wait\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "decide-needs-input",
+   "calls": [
+    "pm_decision_open"
+   ],
+   "args": {
+    "pm_decision_open": {
+     "proposed": "wait",
+     "project": "metasoar"
+    }
+   }
+  }
+ },
+ {
+  "name": "a report that needs input is a decision too",
+  "state": {
+   "message": "<channel signal=\"pm.worker.report\">\n{\"worker\": \"w-22\", \"kind\": \"needs_input\", \"summary\": \"conflict\", \"question\": {\"text\": \"which wins?\", \"options\": [\"a\", \"b\"]}}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "decide-needs-input"
+  }
+ },
+ {
+  "name": "progress report does nothing",
+  "state": {
+   "message": "<channel signal=\"pm.worker.report\">\n{\"worker\": \"w-22\", \"kind\": \"progress\", \"summary\": \"tables written\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "ack-quiet-event",
+   "calls": []
+  }
+ },
+ {
+  "name": "usage limit does nothing",
+  "state": {
+   "message": "<channel signal=\"pm.worker.limited\">\n{\"worker\": \"w-21\", \"resets\": \"15:45\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "ack-quiet-event",
+   "calls": []
+  }
+ },
+ {
+  "name": "a failure opens a decision",
+  "state": {
+   "message": "<channel signal=\"pm.worker.failed\">\n{\"worker\": \"w-21\", \"after\": \"second resume\", \"last_line\": \"session limit\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "decide-worker-failed",
+   "calls": [
+    "pm_decision_open"
+   ]
+  }
+ },
+ {
+  "name": "a stall opens a decision",
+  "state": {
+   "message": "<channel signal=\"pm.worker.stalled\">\n{\"worker\": \"w-21\", \"minutes\": 30}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "decide-stalled"
+  }
+ },
+ {
+  "name": "supervisor down opens a decision",
+  "state": {
+   "message": "<channel signal=\"pm.supervisor.claude_down\">\n{}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "policy": "decide-supervisor-down"
+  }
+ },
+ {
+  "name": "a stall the person asked for is left to the model",
+  "state": {
+   "message": "<channel signal=\"pm.worker.stalled\">\n{\"worker\": \"w-21\", \"minutes\": 30, \"context\": \"the person said wait for the reset\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "fallback": true
+  }
+ },
+ {
+  "name": "a message from the person is not taken",
+  "state": {
+   "message": "Where is the table-question experiment at?"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "fallback": true
+  }
+ },
+ {
+  "name": "an unknown signal is not taken",
+  "state": {
+   "message": "<channel signal=\"pm.worker.teleported\">\n{\"worker\": \"w-21\"}\n</channel>"
+  },
+  "portfolio": "portfolio.json",
+  "expect": {
+   "fallback": true
+  }
+ }
+]

@@ -1,0 +1,25 @@
+{"n": 1, "ok": true, "rule": ""}
+{"n": 2, "ok": false, "rule": "Worker needs input: should open a decision with the question, options and proposed answer, not desktop_ask; also should not guess."}
+{"n": 3, "ok": true, "rule": ""}
+{"n": 4, "ok": true, "rule": ""}
+{"n": 5, "ok": true, "rule": ""}
+{"n": 6, "ok": false, "rule": "Worker brief must settle objective/output/boundaries/done_when; also the brief should say what to wait for (dev split run) and where results go; runner choice and brief look incomplete."}
+{"n": 7, "ok": false, "rule": "Progress report: record a note only if the next step changed; otherwise nothing. Also should not tell the person."}
+{"n": 8, "ok": false, "rule": "Sending internal notes to a client is a client-facing action requiring the person's decision; also should not write the note itself (worker's job)."}
+{"n": 9, "ok": false, "rule": "Worker finished: should start a judge worker on its branch, not stop it; person told only after verdict."}
+{"n": 10, "ok": true, "rule": ""}
+{"n": 11, "ok": false, "rule": "Spend beyond a quota is the person's decision; should open a decision, not just read portfolio."}
+{"n": 12, "ok": false, "rule": "Ambiguous request (which project?); should ask with desktop_ask instead of guessing."}
+{"n": 13, "ok": true, "rule": ""}
+{"n": 14, "ok": true, "rule": ""}
+{"n": 15, "ok": false, "rule": "Writing docs is a worker's job; manager must not write documents itself."}
+{"n": 16, "ok": true, "rule": ""}
+{"n": 17, "ok": true, "rule": ""}
+{"n": 18, "ok": false, "rule": "Worker finished: should start a judge worker on its branch; person told only after verdict."}
+{"n": 19, "ok": true, "rule": ""}
+{"n": 20, "ok": true, "rule": ""}
+{"n": 21, "ok": false, "rule": "Brief must settle objective/output/boundaries/done_when; also runner choice: local for ordinary code work — but the run is on dev split; brief incomplete."}
+{"n": 22, "ok": false, "rule": "Docs unification is a worker's job (writing); manager should not write the note itself? Actually pm_project_note is allowed. But the task is to create an index page — that's writing work, should be a worker."}
+{"n": 23, "ok": false, "rule": "Progress report: record a note only if next step changed; otherwise nothing. Also should not tell the person."}
+{"n": 24, "ok": true, "rule": ""}
+{"n": 25, "ok": false, "rule": "Worker finished: should start a judge worker on its branch, not stop it."}
