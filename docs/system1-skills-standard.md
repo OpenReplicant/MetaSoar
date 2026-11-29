@@ -52,6 +52,7 @@ fallback: model
 | `map` | how an environment's observation becomes the skill's `state`, and its output becomes the environment's actions | 4 |
 | `observers.*.question`, `adapters`, `uses` | the typed question and one adapter per backend | 4 |
 | `parts` | what `SKILL.md` was split into and when each part loads | 5 |
+| `activation` | triggers, non-triggers and confusable skills for the router; the library's `router.yaml` | 5b |
 | `relations` | typed edges to other skills | 5 |
 | `policies.*.contract` | `trigger`, `input_schema`, `output_schema`, `preconditions`, `postconditions`, `effects`, `check` | 3.1 |
 | `policies.*.evidence` | the evidence level reached | 8 |
@@ -122,6 +123,60 @@ relations:
 - Part `kind` is one of `procedure`, `policy`, `example`, `background`, `reference`: the typed nodes of SkillPager and the core versus on-demand split of SkillReducer.
 - `load_when` names a condition over observer output, a tool about to be called, or the model's own request (`load: on_request`, served by a `show-part` tool).
 - `relations` use SkillDAG's edge types: `depends_on`, `specializes`, `composes_with`, `similar_to`, `conflicts_with`, each with a reason. Invariants checked at load: no cycle in `depends_on` and `specializes`; no `conflicts_with` beside a positive edge between the same pair; every `depends_on` target exists.
+
+## 5b. Activation: choosing which skill, part or policy
+
+Three decisions have the same shape: which **skill** to activate for a task, which **part** of it to load (section 5), and which **policy** inside it fires (section 4). Each is a typed `choice` question over a closed set plus `none`, so one observer interface, one calibration method and one case format cover all three. Activation of a skill is therefore not a separate mechanism: it is a System 1 decision over the skills available.
+
+Today the usual mechanism is the model reading every skill's name and description. A router replaces that read when it is confident, and hands it back when it is not. The extra routing call that the progressive-disclosure report measured (about 15% more latency in its example) is what a calibrated router avoids.
+
+**Per skill**, beside the description, in `system1.yaml`:
+
+```yaml
+activation:
+  triggers:     ["worker finished", "needs a decision from the person"]    # example tasks that should activate it
+  non_triggers: ["write documentation", "review a pull request"]           # near misses that should not
+  confusable_with: [pm-worker-judge]                                       # also expressed as a similar_to or conflicts_with relation
+```
+
+**Per library**, a `router.yaml` in the skills directory (schema: `docs/system1/router.schema.json`):
+
+```yaml
+router: v0
+observer:
+  question: {type: choice, text: "Which skills apply to this task?", options_from: skills/*/SKILL.md#description, allow_none: true}
+  adapters:
+    bm25:     adapters/bm25.yaml          # the cold start: retrieval over descriptions (the kernel's recall is one filler)
+    plain-llm: adapters/plain-llm.yaml    # next-token read over the shortlisted ids
+    decision-model: adapters/jev.yaml     # a trained or in-context decision model
+  examples: {from: cases/activation/, select: nearest, k: 6}
+select: {mode: top_k, k: 2, min_confidence: 0.6, min_margin: 0.15}
+on_low_confidence: shortlist_to_model     # shortlist_to_model | load_cores | load_none
+budget: {max_skills: 3, max_tokens: 4000}
+levels: [skill, part, policy]             # which decisions this router makes; a hierarchy for large libraries uses capability groups first
+kpis:
+  activation_top1:  {metric: env.activation_top1,  target: ">= 0.9", gate: {promote: ">= 0.9 over 50 cases"}}
+  activation_topk:  {metric: env.activation_topk,  target: ">= 0.97"}
+  tokens_loaded:    {metric: runner.tokens_loaded, direction: down}
+  wrong_activation: {metric: env.wrong_activation, direction: down}      # a skill loaded that was not used or misled
+```
+
+**Activation cases** (`cases/activation/cases.jsonl`), in the same schema as section 6:
+
+```json
+{"id": "...", "task": "...", "candidates": {"pm-manager": 0.91, "pm-worker-judge": 0.06, "none": 0.03},
+ "chosen": ["pm-manager"], "source": "router|model",
+ "outcome": {"used": true, "success": true, "tokens": 640, "reward": 1.0}}
+```
+
+Recorded for every activation, including the ones the model made after a low-confidence hand-off, so the model's choices become the router's training set. Negatives (a skill loaded and unused, or a skill that was needed and missed) are kept and weighted.
+
+**Tests** (`tests/activation/*.json`): `{"task": "...", "expect": {"activate": ["pm-manager"], "not": ["pm-worker-judge"]}}` or `{"expect": {"none": true}}`, run offline against the router. Confusable pairs get a vector each way.
+
+**Cautions**
+- **The costs are asymmetric.** A wrong activation spends context and can mislead; a missed one loses the skill. Thresholds come from the calibration table; the fallback on low confidence is the model reading the shortlist, not loading nothing.
+- **Cold start is retrieval.** With no cases the router is BM25 or dense retrieval over descriptions. It becomes a classifier as cases accumulate, the same arc as any other policy.
+- **A router is a skill too.** It has status, evidence levels and a judge's verdict like any policy; a router that is not `verified` shadows the model's own choice and the two are compared.
 
 ## 6. Cases: the record, and the training data
 
@@ -212,7 +267,7 @@ What this draft adds, from what was read: observers with a calibrated, probabili
 ## 12. Conformance levels
 
 - **L0**: `system1.yaml` parses and `check` passes.
-- **L1**: L0 plus `tests/` pass.
+- **L1**: L0 plus `tests/` pass (policy vectors, and activation vectors where a router exists).
 - **L2**: L1 plus KPIs measured in an environment and a judge verdict behind each `active` policy.
 - **L3**: L2 plus the skill indexed in a kernel with its promotions in the registry.
 
@@ -220,6 +275,7 @@ What this draft adds, from what was read: observers with a calibrated, probabili
 
 ## 13. Open questions
 
+- Whether the router's candidate set is the skill's description alone or also its `triggers`; the cold-start retrieval will show which matters.
 - How a part's `load_when` is evaluated when the observer is a model (cost of the extra routing call, as the progressive-disclosure report notes).
 - Whether `map` needs an expression language or paths suffice.
 - The vocabulary for relations in the kernel: which edge types map to existing terms and which need a reviewed pack change.
