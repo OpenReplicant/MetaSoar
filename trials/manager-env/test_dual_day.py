@@ -49,6 +49,25 @@ class DualTests(unittest.TestCase):
         self.assertTrue(any(x.get("ok") is False and x.get("rule") for x in v))
         self.assertEqual(len(dual_day.parse_objects('[{"n": 1, "ok": true}]')), 1)
 
+    def test_a_rambling_chunk_is_retried_then_skipped(self):
+        calls = []
+        orig = dual_day.ask
+        def fake(url, model, system, user, max_tokens=4000, extra=None, prefill=None):
+            calls.append(user)
+            if "Case 13:" in user or "Case 1:" in user and "case-b" in user:
+                return '{"n": 1, "ok": false, "rule": "the junior should not ' + "ramble " * 50
+            return "\n".join(json.dumps({"n": i, "ok": True, "rule": ""}) for i in range(1, 13))
+        dual_day.ask = fake
+        try:
+            cases = [{"message": f"m{i}", "calls": [], "closing_text": ""} for i in range(12)] + \
+                    [{"message": "case-b", "calls": [], "closing_text": ""}] * 3
+            r = dual_day.review_day("u", "m", "policy", cases)
+        finally:
+            dual_day.ask = orig
+        self.assertEqual(len(r["verdicts"]), 12)          # the first chunk parsed
+        self.assertEqual(r["unreviewed"], [13, 14, 15])   # the second rambled twice and was skipped
+        self.assertEqual(sum(1 for u in calls if "closed on the same line" in u), 1)   # asked once more, stricter
+
     def test_helpers(self):
         self.assertEqual(dual_day.parse_list('x [1, "a"] y'), [1, "a"])
         self.assertIsNone(dual_day.parse_list("no list"))

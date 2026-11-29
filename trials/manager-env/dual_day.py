@@ -84,9 +84,6 @@ def parse_list(text):
     return v if isinstance(v, list) else None
 
 
-CHUNK = 25  # cases per review request: a whole day of 96 arrivals went over the server's context in E-23
-
-
 def parse_objects(text):
     """Verdict objects from a reply that is a JSON list or, as Inkling answers, one JSON object per line."""
     v = parse_list(text)
@@ -103,17 +100,32 @@ def parse_objects(text):
     return out
 
 
+CHUNK = 12  # cases per review request: 96 arrivals in one request went over the context (E-23 run 1); a rambling reply costs one chunk
+RETRY_ASK = (" Answer with exactly one JSON object per line and nothing else; each \"rule\" is at most 20 words and the object is "
+             "closed on the same line. Do not reason in the rule.")
+
+
 def review_day(slow_url, slow_model, policy, cases, extra=None, chunk=CHUNK):
-    raws, verdicts = [], []
+    """Verdicts for a day's cases, in chunks. A chunk whose reply parses to nothing (Inkling sometimes reasons inside the first
+    rule string until its tokens run out) is asked once more with a stricter ending; if that fails too its cases are listed
+    in `unreviewed` and the day goes on. The caller decides whether too many unreviewed is an error."""
+    raws, verdicts, unreviewed = [], [], []
     for start in range(0, len(cases), chunk):
         part = cases[start:start + chunk]
         lines = [f"Case {i}: " + json.dumps(c, separators=(",", ":")) for i, c in enumerate(part, 1)]
-        out = ask(slow_url, slow_model, REVIEW_SYSTEM + policy, "\n".join(lines) + "\n\n" + REVIEW_ASK, extra=extra)
-        raws.append(out)
-        for x in parse_objects(out):
-            if isinstance(x.get("n"), int) and 1 <= x["n"] <= len(part):
-                verdicts.append({**x, "n": x["n"] + start})   # numbered over the whole day
-    return {"raw": "\n".join(raws), "verdicts": verdicts}
+        got = []
+        for attempt in (0, 1):
+            out = ask(slow_url, slow_model, REVIEW_SYSTEM + policy,
+                      "\n".join(lines) + "\n\n" + REVIEW_ASK + (RETRY_ASK if attempt else ""), extra=extra,
+                      max_tokens=1500 if attempt else 3000)
+            raws.append(out[:3000])
+            got = [x for x in parse_objects(out) if isinstance(x.get("n"), int) and 1 <= x["n"] <= len(part)]
+            if got:
+                break
+        verdicts += [{**x, "n": x["n"] + start} for x in got]
+        if not got:
+            unreviewed += list(range(start + 1, start + len(part) + 1))
+    return {"raw": "\n".join(raws), "verdicts": verdicts, "unreviewed": unreviewed}
 
 
 def write_notes(slow_url, slow_model, policy, cases, verdicts, previous, extra=None):
@@ -203,8 +215,9 @@ def main(argv=None):
             try:  # a failed review keeps the notes as they were; the error is recorded and the days go on
                 d["review"] = review_day(a.slow_url, a.slow_model, base_prompt, cases)
                 notes, raw = write_notes(a.slow_url, a.slow_model, base_prompt, cases, d["review"]["verdicts"], notes)
-                if cases and not d["review"]["verdicts"]:
-                    raise ValueError("the reviewer's reply parsed to no verdicts: " + repr(d["review"]["raw"][:120]))
+                if cases and len(d["review"]["unreviewed"]) * 2 > len(cases):
+                    raise ValueError(f"{len(d['review']['unreviewed'])} of {len(cases)} cases came back unreviewed: "
+                                     + repr(d["review"]["raw"][:120]))
             except Exception as e:
                 if a.strict:
                     print(f"== {day_id}: review failed under --strict, stopping: {type(e).__name__}: {e}", flush=True)
