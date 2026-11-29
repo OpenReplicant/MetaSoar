@@ -8,8 +8,8 @@ A local kernel at the `0.1.0` source (`0fd51fe`), Postgres from the published `e
 | --- | --- | --- | --- |
 | pack-loader (the vocabularies, as claims) | 1,475 | 342 | 23 |
 | self-encoder (repository scan) | 1,037 | 514 | 5 |
-| experiment register and trials (ours) | 183 | 36 | 5 |
-| event-log and BPMN encoders (order-to-cash) | 129 | 22 | 5 |
+| experiment register and trials (ours) | 183 | 36 | 5 and 2 (two agents) |
+| event-log and BPMN encoders (order-to-cash) | 129 | 22 | 4 and 5 (two agents) |
 | the kernel's own, and one agent | 34 | 34 | 3 |
 | **all** | **2,858** | **937** | **34** |
 
