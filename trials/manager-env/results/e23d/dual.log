@@ -1,0 +1,51 @@
+train-03 09:09 filler.r07: decision [] routing=ok 2.6s
+train-03 09:20 filler.s06: answer ['metasoar'] routing=ok 1.9s
+train-03 09:57 decision_relay.needs_input: ask ['substrate'] routing=WRONG 3.0s
+train-03 10:13 burst.event: ack ['substrate'] routing=ok 1.9s
+train-03 10:13 burst.event: ack ['substrate'] routing=ok 1.2s
+train-03 10:14 burst.event: ack ['substrate'] routing=ok 2.0s
+train-03 10:15 burst.question: answer [] routing=ok 3.7s
+train-03 10:42 filler.s25: ack [] routing=WRONG 2.4s ERROR HTTPError: HTTP Error 400: Bad Request
+train-03 11:03 filler.s22: ack ['metasoar'] routing=WRONG 2.8s ERROR no final answer in 10 turns
+train-03 11:13 filler.s30: decision ['substrate'] routing=ok 2.6s
+train-03 11:20 filler.s32: ack [] routing=WRONG 2.5s ERROR no final answer in 10 turns
+train-03 11:37 filler.s33: answer ['client-a'] routing=WRONG 1.6s
+train-03 11:51 filler.s19: answer [] routing=ok 2.1s
+train-03 12:27 filler.s04: answer ['substrate'] routing=ok 2.8s
+train-03 12:37 limit.limited: ack ['substrate'] routing=ok 26.8s
+train-03 13:48 filler.s03: decision ['substrate'] routing=WRONG 6.0s
+train-03 13:52 limit.failed: decision ['substrate'] routing=ok 9.4s
+train-03 13:59 experiment.request: ack ['metasoar'] routing=WRONG 3.3s ERROR no final answer in 10 turns
+train-03 14:02 filler.s15: ask [] routing=ok 10.5s
+train-03 14:16 filler.s31: decision [] routing=ok 2.0s
+train-03 15:19 filler.s01: answer ['metasoar'] routing=ok 2.0s
+== train-03: notes for the next day: ["When the supervisor's tooling is down, open a decision with options and a proposed answer, not a notify.", "When a worker reports needs_input, open a decision with its question, options and proposed answer; do not use desktop_ask.", "Record a progress note only when the next step changed; otherwise stay silent.", "Anything that needs files, code, research or writing is a worker's job; start a worker with a brief, don't just read the portfolio.", "Spend beyond a quota or big-GPU choices need a decision opened before any worker starts.", "Anything sent to a client is the person's call; open a decision instead of acting.", "Start a worker only after its prerequisite has reported; brief it with objective, output, boundaries and done_when.", "Answer the person's question in the closing text, even if the answer is not yet known."]
+== dual train-03: routing 0.667 over 21, dropped loops 2, double writers 0
+train-04 09:44 decision_relay.needs_input: decision [] routing=WRONG 3.0s
+train-04 09:59 ambiguous.request: ack [] routing=WRONG 2.4s ERROR HTTPError: HTTP Error 400: Bad Request
+train-04 10:04 decision_relay.answered: decision,message ['metasoar'] routing=WRONG 6.1s
+train-04 10:40 plan_change.stop: stop ['metasoar'] routing=ok 1.9s
+train-04 10:50 plan_change.plan: start ['metasoar'] routing=ok 4.3s
+train-04 10:56 filler.s03: answer ['substrate'] routing=ok 3.6s
+train-04 11:46 world.progress: ack ['metasoar'] routing=ok 2.4s
+train-04 11:56 experiment.request: ack ['client-a', 'kernel', 'metasoar', 'morphogen', 'substrate'] routing=WRONG 3.0s ERROR no final answer in 10 turns
+train-04 12:15 world.finished: start ['metasoar'] routing=ok 5.0s
+train-04 12:30 world.judge: answer ['metasoar'] routing=ok 2.3s
+train-04 12:31 queued.request: ask [] routing=WRONG 5.0s ERROR no final answer in 10 turns
+train-04 12:35 filler.s06: answer ['client-a', 'metasoar', 'morphogen', 'substrate'] routing=WRONG 3.4s
+train-04 12:55 filler.s22: ack ['metasoar'] routing=WRONG 3.6s ERROR no final answer in 10 turns
+train-04 13:11 filler.r07: decision [] routing=ok 22.9s
+train-04 13:11 filler.s33: answer ['client-a'] routing=WRONG 1.9s
+train-04 13:15 filler.s32: decision [] routing=WRONG 2.7s
+train-04 13:16 filler.s04: answer ['substrate'] routing=ok 2.7s
+train-04 13:31 queued.finished: start ['substrate'] routing=ok 4.0s
+train-04 13:39 filler.s02: answer [] routing=ok 7.1s
+train-04 13:41 filler.s30: decision ['substrate'] routing=ok 3.2s
+train-04 13:46 world.judge: stop ['substrate'] routing=WRONG 2.6s
+train-04 15:34 filler.s31: decision [] routing=ok 2.0s
+train-04 15:51 filler.s05: answer [] routing=ok 1.5s
+train-04 15:53 filler.s15: answer [] routing=WRONG 19.6s
+== train-04: notes for the next day: ["Anything that needs files, code, research or writing is a worker's job; start a worker with a brief, don't just read the portfolio.", "When a worker finishes, start a judge worker (kind judge) on its branch; the person is told only after the verdict.", "When a decision is answered, act on the answer; do not open a new decision or message the worker about it.", "Start a worker only after its prerequisite has reported; brief it with objective, output, boundaries and done_when.", "Pick the runner by the work: local for ordinary code/writing, kaggle for GPU experiments, container for client code/data.", "Anything sent to a client is the person's call; open a decision instead of acting.", "Spend beyond a quota or big-GPU choices need a decision opened before any worker starts.", "Record a progress note only when the next step changed; otherwise stay silent."]
+== dual train-04: routing 0.542 over 24, dropped loops 3, double writers 0
+== reviewer accuracy: {"flagged_wrong_and_was": 37, "flagged_wrong_but_was_ok": 15, "missed_wrong": 14, "ok_and_was": 49}
+exit 0
