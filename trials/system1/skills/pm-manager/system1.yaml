@@ -1,0 +1,39 @@
+system1: v0
+# Rung-0 policies written from manager.md's "Messages" section alone, before any day or scenario was looked at for them.
+# All start as `proposed`: only E-24's judge may make them active (docs/experiments.md).
+observers:
+  event-signal:
+    run: observers/event_signal.py
+    input: [message]
+policies:
+  judge-finished-worker:
+    when: {observer: event-signal, match: worker_finished, min_confidence: 0.9}
+    do: scripts/judge_finished.py
+    cases: cases/judge-finished-worker/
+    status: proposed
+  decide-needs-input:
+    when: {observer: event-signal, match: needs_input, min_confidence: 0.9}
+    do: scripts/decide_input.py
+    cases: cases/decide-needs-input/
+    status: proposed
+  decide-worker-failed:
+    when: {observer: event-signal, match: worker_failed, min_confidence: 0.9}
+    do: scripts/decide_failure.py
+    cases: cases/decide-worker-failed/
+    status: proposed
+  decide-stalled:
+    when: {observer: event-signal, match: stalled, min_confidence: 0.9}
+    do: scripts/decide_failure.py
+    cases: cases/decide-stalled/
+    status: proposed
+  decide-supervisor-down:
+    when: {observer: event-signal, match: supervisor_down, min_confidence: 0.9}
+    do: scripts/decide_failure.py
+    cases: cases/decide-supervisor-down/
+    status: proposed
+  ack-quiet-event:
+    when: {observer: event-signal, match: quiet_event, min_confidence: 0.9}
+    do: scripts/ack.py
+    cases: cases/ack-quiet-event/
+    status: proposed
+fallback: model
