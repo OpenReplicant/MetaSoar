@@ -28,6 +28,8 @@ So the launch has three parts: the **offer** (site and sample report), the **kit
 
 ## Defects and rough edges found
 
+- **The kernel's `0.1.0` images are not on ghcr.** `ghcr.io/openreplicant/kernel` and `kernel-postgres` list only `main` and commit-hash tags; `docker pull ...:0.1.0` returns "not found", though the kernel README, its release notes and Substrate's pins name `0.1.0`. Checked 2026-11-29 against the registry's tag list. A stranger who follows the README with the images, not a build, stops here. (Details: `trials/experiment-registry/README.md`.)
+- **`kk up` fails to build behind a proxy** (pip inside the build cannot reach PyPI). Not a launch blocker for most users; it was hit in a cloud sandbox.
 - **Morphogen test `tests/test_status.py::FreshStart::test_command_line` fails on a fresh clone** (`uv run morphogen status`: "Failed to spawn: morphogen"). Seen in this container only; it may be this environment, not the repo. Rerun on a clean machine; if it fails there, a first user's `morphogen status` fails.
 - **`demos/fernhill/run.sh` needs** git, python3, uv, Podman, and a signed-in Claude Code, and spends a Claude Code session. That is fine for a consultant; say so in the README, since a customer reading it will not have all four.
 - **Substrate's checks were not rerun.** Its release notes record a clean pass on 2026-11-27 on Ubuntu 24.04 with rootless Podman. Run `scripts/bootstrap.sh`, `up.sh`, `check.sh` and `test.sh` once on a second machine before telling anyone to install it.
