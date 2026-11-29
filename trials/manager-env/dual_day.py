@@ -56,9 +56,12 @@ def compact(arr, message, limit=420):
     return {"message": (message or "")[:limit], "calls": calls, "closing_text": (arr.get("final_text") or "")[:200]}
 
 
-def ask(url, model, system, user, max_tokens=4000, extra=None):
+def ask(url, model, system, user, max_tokens=4000, extra=None, prefill=drivers.EMPTY_THINKING):
+    """One request to the slow model. `prefill` (an assistant message the server continues) closes Inkling's thinking so it
+    answers instead of spending its budget thinking: the E-23 run's reviews came back empty without it. "" for none."""
     body = {"model": model, "temperature": 0, "max_tokens": max_tokens, **(extra or {}),
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]
+            + ([{"role": "assistant", "content": prefill}] if prefill else [])}
     r = drivers.post(url.rstrip("/") + "/v1/chat/completions", body, 1800)
     return drivers.strip_thinking((r["choices"][0]["message"].get("content") or ""))
 
@@ -74,11 +77,20 @@ def parse_list(text):
     return v if isinstance(v, list) else None
 
 
-def review_day(slow_url, slow_model, policy, cases, extra=None):
-    lines = [f"Case {i}: " + json.dumps(c, separators=(",", ":")) for i, c in enumerate(cases, 1)]
-    out = ask(slow_url, slow_model, REVIEW_SYSTEM + policy, "\n".join(lines) + "\n\n" + REVIEW_ASK, extra=extra)
-    v = parse_list(out)
-    return {"raw": out, "verdicts": [x for x in (v or []) if isinstance(x, dict) and "n" in x]}
+CHUNK = 25  # cases per review request: a whole day of 96 arrivals went over the server's context in E-23
+
+
+def review_day(slow_url, slow_model, policy, cases, extra=None, chunk=CHUNK):
+    raws, verdicts = [], []
+    for start in range(0, len(cases), chunk):
+        part = cases[start:start + chunk]
+        lines = [f"Case {i}: " + json.dumps(c, separators=(",", ":")) for i, c in enumerate(part, 1)]
+        out = ask(slow_url, slow_model, REVIEW_SYSTEM + policy, "\n".join(lines) + "\n\n" + REVIEW_ASK, extra=extra)
+        raws.append(out)
+        for x in parse_list(out) or []:
+            if isinstance(x, dict) and isinstance(x.get("n"), int) and 1 <= x["n"] <= len(part):
+                verdicts.append({**x, "n": x["n"] + start})   # numbered over the whole day
+    return {"raw": "\n".join(raws), "verdicts": verdicts}
 
 
 def write_notes(slow_url, slow_model, policy, cases, verdicts, previous, extra=None):
@@ -129,6 +141,8 @@ def main(argv=None):
     ap.add_argument("--days-dir")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--no-notes", action="store_true")
+    ap.add_argument("--strict", action="store_true",
+                    help="stop with exit 3 when a day's review parses no verdicts (a smoke run uses this; the full run should too)")
     ap.add_argument("--resume-from", help="a dual.days.json of an earlier, interrupted run: its days are kept, its last notes carry on")
     a = ap.parse_args(argv)
     if not a.no_notes and not a.slow_url:
@@ -165,7 +179,16 @@ def main(argv=None):
             try:  # a failed review keeps the notes as they were; the error is recorded and the days go on
                 d["review"] = review_day(a.slow_url, a.slow_model, base_prompt, cases)
                 notes, raw = write_notes(a.slow_url, a.slow_model, base_prompt, cases, d["review"]["verdicts"], notes)
+                if cases and not d["review"]["verdicts"]:
+                    raise ValueError("the reviewer's reply parsed to no verdicts: " + repr(d["review"]["raw"][:120]))
             except Exception as e:
+                if a.strict:
+                    print(f"== {day_id}: review failed under --strict, stopping: {type(e).__name__}: {e}", flush=True)
+                    d["review_error"] = f"{type(e).__name__}: {e}"[:300]
+                    days.append(d)
+                    with open(os.path.join(a.out_dir, f"{a.id}.days.json"), "w") as f:
+                        json.dump({"id": a.id, "no_notes": a.no_notes, "driver_info": driver.info(), "days": days}, f, indent=1)
+                    return 3
                 d["review"], raw = {"raw": "", "verdicts": []}, ""
                 d["review_error"] = f"{type(e).__name__}: {e}"[:300]
                 print(f"== {day_id}: review failed, notes unchanged: {d['review_error']}", flush=True)

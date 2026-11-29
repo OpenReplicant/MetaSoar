@@ -18,7 +18,7 @@ class Slow(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         Slow.seen.append(body)
-        last = body["messages"][-1]["content"]
+        last = [m for m in body["messages"] if m["role"] == "user"][-1]["content"]
         if "answer one line of JSON" in last or "Output a JSON list" in last and "Case 1:" in last and "Previous notes" not in last:
             txt = '[{"n": 1, "ok": false, "rule": "answered from memory"}, {"n": 2, "ok": true, "rule": ""}]'
         else:
@@ -65,6 +65,7 @@ class DualTests(unittest.TestCase):
             res = json.load(open(os.path.join(out, "dual.days.json")))
             self.assertEqual(res["days"][0]["notes_used"], [])
             self.assertEqual(len(res["days"][0]["notes_next"]), 2)
+            self.assertEqual(len(res["days"][0]["review"]["verdicts"]), 2)   # the reviewer's reply parsed
             self.assertEqual(res["days"][1]["notes_used"], res["days"][0]["notes_next"])
             day1_systems = [b["messages"][0]["content"] for b in T.Fake.seen[-4:]]
             self.assertTrue(any("Standing notes from your reviewer" in s for s in day1_systems))
