@@ -23,6 +23,7 @@ class Slow(BaseHTTPRequestHandler):
             txt = '[{"n": 1, "ok": false, "rule": "answered from memory"}, {"n": 2, "ok": true, "rule": ""}]'
         else:
             txt = '["Read the portfolio before answering about state.", "Open a decision for merges."]'
+        txt = "<|message_model|><|content_thinking|>" + txt   # as Inkling answers after a closed-thinking prefill
         out = json.dumps({"choices": [{"message": {"role": "assistant", "content": txt}}], "usage": {}}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -35,6 +36,9 @@ class Slow(BaseHTTPRequestHandler):
 
 
 class DualTests(unittest.TestCase):
+    def test_clean_keeps_the_answer(self):
+        self.assertEqual(dual_day.clean('<|message_model|><|content_thinking|>[{"n": 1}]'), '[{"n": 1}]')
+
     def test_helpers(self):
         self.assertEqual(dual_day.parse_list('x [1, "a"] y'), [1, "a"])
         self.assertIsNone(dual_day.parse_list("no list"))

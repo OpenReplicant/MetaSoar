@@ -63,7 +63,14 @@ def ask(url, model, system, user, max_tokens=4000, extra=None, prefill=drivers.E
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]
             + ([{"role": "assistant", "content": prefill}] if prefill else [])}
     r = drivers.post(url.rstrip("/") + "/v1/chat/completions", body, 1800)
-    return drivers.strip_thinking((r["choices"][0]["message"].get("content") or ""))
+    return clean((r["choices"][0]["message"].get("content") or ""))
+
+
+def clean(text):
+    """Inkling's reply after a closed-thinking prefill starts with the template's own markers (<|message_model|>
+    <|content_thinking|>) and then the answer; drivers.strip_thinking reads that as a thinking-only reply and drops it, which
+    is why the first smoke run saw no verdicts. Here the markers are removed and the rest kept."""
+    return re.sub(r"<\|[a-z_]+\|>", "", text or "").strip()
 
 
 def parse_list(text):
