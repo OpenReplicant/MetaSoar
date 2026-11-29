@@ -47,6 +47,8 @@ class Runner:
         if problems:
             raise ValueError("manifest problems: " + "; ".join(problems))
         self.statuses, self.record = tuple(statuses), record
+        self.demoted: set[str] = set()      # policies the repetition guard has put back to shadow in this runner
+        self._last, self._run_len = None, 0   # the last (policy, tools called) and how many times in a row
 
     def decide(self, state: dict) -> Decision:
         t0 = time.monotonic()
@@ -70,15 +72,45 @@ class Runner:
                     if best is None or conf > best[1]:
                         best = (pname, conf)
         considered = [(f"{o}:{m}", c) for o, m, c in props]
+        if best is not None and best[0] in self.demoted:
+            considered.append((f"guard:{best[0]}", 0.0))
+            best = None
         if best is None:
             d = Decision(None, 0.0, features=feats, considered=considered, seconds=time.monotonic() - t0)
         else:
             pol = self.m.policies[best[0]]
             out = _exec(self.m.root, pol["do"], {"state": state, "features": feats, "policy": best[0]})
-            d = Decision(best[0], best[1], out.get("calls") or [], out.get("say"), feats, considered, time.monotonic() - t0)
+            calls = out.get("calls") or []
+            blocked = self._effects_blocked(best[0], pol, calls)
+            if blocked:   # the effect allowlist: a call outside the contract's `effects` is refused and the model decides
+                considered.append((f"effects-refused:{best[0]}:{blocked}", 0.0))
+                d = Decision(None, 0.0, features=feats, considered=considered, seconds=time.monotonic() - t0)
+            else:
+                d = Decision(best[0], best[1], calls, out.get("say"), feats, considered, time.monotonic() - t0)
+                self._repetition(d)
         if self.record:
             self._record(d, state)
         return d
+
+    def _effects_blocked(self, name, pol, calls):
+        g = self.m.data.get("guards") or {}
+        allowed = {e["tool"] for e in (pol.get("contract") or {}).get("effects", [])}
+        if not g.get("effect_allowlist") or not allowed:
+            return None
+        bad = [c["tool"] for c in calls if c["tool"] not in allowed]
+        return bad[0] if bad else None
+
+    def _repetition(self, d: Decision):
+        """A policy that does the same thing more than `max_identical` times in a row is put back to shadow: the first run of
+        the manager skill judged every finished judge, forever, and nothing stopped it."""
+        g = (self.m.data.get("guards") or {}).get("repetition")
+        if not g:
+            return
+        key = (d.policy, tuple(c["tool"] for c in d.calls))
+        self._run_len = self._run_len + 1 if key == self._last else 1
+        self._last = key
+        if self._run_len > int(g.get("max_identical", 8)):
+            self.demoted.add(d.policy)
 
     def _record(self, d: Decision, state: dict):
         folder = (self.m.policies[d.policy].get("cases") if d.policy else "cases/_fallback/") or "cases/_fallback/"

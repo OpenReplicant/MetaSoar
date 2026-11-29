@@ -23,6 +23,14 @@ class ManifestTests(unittest.TestCase):
     def test_the_manager_skill_is_sound(self):
         self.assertEqual(load(SKILL).check(), [])
 
+    def test_the_schema_catches_a_missing_core_field(self):
+        with tempfile.TemporaryDirectory() as d:
+            shutil.copytree(SKILL, os.path.join(d, "s"))
+            p = os.path.join(d, "s", "system1.yaml")
+            text = open(p).read().replace("name: pm-manager\n", "")
+            open(p, "w").write(text)
+            self.assertTrue(any("schema" in x and "name" in x for x in load(os.path.join(d, "s")).check()))
+
     def test_problems_are_named(self):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, "scripts"))
@@ -78,6 +86,26 @@ class RunnerTests(unittest.TestCase):
     def test_proposed_policies_do_not_run_unless_allowed(self):
         r = Runner(SKILL)   # default statuses: active only; every policy in the skill is proposed
         self.assertIsNone(r.decide({"message": ev("pm.supervisor.claude_down"), "portfolio": self.pf}).policy)
+
+    def test_repetition_guard_demotes_a_policy_that_loops(self):
+        r = Runner(SKILL, statuses=("proposed",))
+        e = ev("pm.worker.finished", worker="w-22", refs={"pr": 34})
+        got = [r.decide({"message": e, "portfolio": self.pf}).policy for _ in range(12)]
+        self.assertEqual(got[:8], ["judge-finished-worker"] * 8)
+        self.assertEqual(set(got[9:]), {None})           # after more than 8 identical firings the policy is shadow only
+        self.assertIn("judge-finished-worker", r.demoted)
+
+    def test_effect_allowlist_refuses_a_call_outside_the_contract(self):
+        with tempfile.TemporaryDirectory() as d:
+            copy = os.path.join(d, "skill")
+            shutil.copytree(SKILL, copy, ignore=shutil.ignore_patterns("cases"))
+            p = os.path.join(copy, "system1.yaml")
+            text = open(p).read().replace("effects: [{tool: desktop_say, risk: write}]", "effects: [{tool: pm_worker_stop, risk: write}]")
+            open(p, "w").write(text)
+            r = Runner(copy, statuses=("proposed",))
+            d1 = r.decide({"message": ev("pm.worker.finished", worker="w-31", kind="judge", verdict="pass"), "portfolio": self.pf})
+            self.assertIsNone(d1.policy)
+            self.assertTrue(any("effects-refused" in c[0] for c in d1.considered))
 
     def test_cases_are_recorded(self):
         with tempfile.TemporaryDirectory() as d:

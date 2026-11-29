@@ -32,7 +32,7 @@ class Manifest:
     fallback: str = "model"
 
     def check(self) -> list[str]:
-        out = []
+        out = _schema_problems(self.data)
         if self.data.get("system1") != "v0":
             out.append("`system1: v0` is missing or another version")
         if self.fallback not in ("model", "none"):
@@ -52,6 +52,22 @@ class Manifest:
                 out.append(f"policy {n}: status must be one of {STATUSES}, not {p.get('status')!r}")
             out += _inside(self.root, p.get("do"), f"policy {n}")
         return out
+
+
+SCHEMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "docs", "system1", "system1.schema.json")
+
+
+def _schema_problems(data):
+    """Problems against docs/system1/system1.schema.json, when the schema file and `jsonschema` are both there."""
+    try:
+        import json
+
+        import jsonschema
+        schema = json.load(open(SCHEMA))
+    except (ImportError, OSError):
+        return []
+    v = jsonschema.Draft202012Validator(schema)
+    return [f"schema: {'/'.join(map(str, e.absolute_path)) or '(top)'}: {e.message[:160]}" for e in sorted(v.iter_errors(data), key=lambda e: list(map(str, e.absolute_path)))]
 
 
 def _inside(root, rel, what):
