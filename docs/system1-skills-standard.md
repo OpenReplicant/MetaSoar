@@ -252,7 +252,7 @@ Nothing here changes the file format: the kernel indexes the files; the files st
 
 ## 10. Tests
 
-`tests/*.json`, each `{"state": ..., "expect": {"policy": "...", "min_confidence": 0.9}}` or `{"state": ..., "expect": {"fallback": true}}`, plus `calls` assertions where a policy's output matters. They run offline against the runner (`python -m system1 test SKILL`, to be added). A real failure becomes a vector. Vectors are the `tested` evidence level and the first gate before any judge.
+`tests/*.json`, each `{"state": ..., "expect": {"policy": "...", "min_confidence": 0.9}}` or `{"state": ..., "expect": {"fallback": true}}`, plus `calls` assertions where a policy's output matters. They run offline against the runner (`python -m system1 test SKILL`). A real failure becomes a vector. Vectors are the `tested` evidence level and the first gate before any judge.
 
 ## 11. Prior art this draft draws on
 

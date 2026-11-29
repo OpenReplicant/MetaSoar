@@ -1,0 +1,4 @@
+{"projects": [{"id": "metasoar"}, {"id": "substrate"}],
+ "workers": [{"id": "w-21", "project": "metasoar", "state": "working", "brief": "E-19 development run", "branch": "claude/e19"},
+             {"id": "w-22", "project": "substrate", "state": "working", "brief": "manager-agent design doc", "branch": "claude/manager-agent"}],
+ "decisions": []}

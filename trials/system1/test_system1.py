@@ -83,6 +83,12 @@ class RunnerTests(unittest.TestCase):
         self.assertIsNone(d.policy)
         self.assertEqual(d.calls, [])
 
+    def test_the_skills_vectors_pass(self):
+        from system1.vectors import run_vectors
+        res = run_vectors(SKILL)
+        self.assertGreaterEqual(len(res), 12)
+        self.assertEqual([r for r in res if not r["ok"]], [])
+
     def test_proposed_policies_do_not_run_unless_allowed(self):
         r = Runner(SKILL)   # default statuses: active only; every policy in the skill is proposed
         self.assertIsNone(r.decide({"message": ev("pm.supervisor.claude_down"), "portfolio": self.pf}).policy)
